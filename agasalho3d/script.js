@@ -62,15 +62,28 @@
     }
   });
 
-  // 1. Barra de progresso no header e botão Voltar ao Topo
+  // 1. Barra de progresso no header, botão Voltar ao Topo e deslocamento das imagens no scroll
   const scrollProgress = document.getElementById("scrollProgress");
   const backToTop = document.getElementById("backToTop");
+  const closingSection = document.getElementById("fechamento");
+  const closingTrack = document.getElementById("closingScrollTrack");
 
   window.addEventListener("scroll", () => {
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
     const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
     if (scrollProgress) scrollProgress.style.width = `${progress}%`;
     if (backToTop) backToTop.classList.toggle("visible", window.scrollY > 600);
+
+    // Deslocamento horizontal da esquerda para a direita ao rolar a seção de fechamento
+    if (closingSection && closingTrack) {
+      const rect = closingSection.getBoundingClientRect();
+      const vh = window.innerHeight;
+      if (rect.top < vh && rect.bottom > 0) {
+        const ratio = Math.min(1, Math.max(0, (vh - rect.top) / (vh + rect.height)));
+        const shiftPx = -260 + ratio * 520;
+        closingTrack.style.transform = `translateX(${shiftPx}px)`;
+      }
+    }
   });
 
   if (backToTop) {
