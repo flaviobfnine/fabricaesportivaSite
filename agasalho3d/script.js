@@ -100,37 +100,37 @@
       num: "01",
       title: "Agasalho Laranja Pro",
       desc: "Com a base 3D montada no CLO3D, você aplica novas artes e cores em minutos para fechar encomendas de R$ 200 a R$ 350 sem refazer o molde.",
-      img: "assets/mockup-01-laranja.png",
+      img: "/agasalho3d/assets/mockup-01-laranja.png",
     },
     {
       num: "02",
       title: "Agasalho Dourado",
       desc: "Mesmo molde, nova identidade em minutos: grafismos geométricos e caimento realista pronto para enviar ao cliente.",
-      img: "assets/mockup-02-dourado.png",
+      img: "/agasalho3d/assets/mockup-02-dourado.png",
     },
     {
       num: "03",
       title: "Agasalho Rubro",
       desc: "Degradê nas mangas e tronco com costuras alinhadas e iluminação de estúdio sem precisar fotografar peça piloto.",
-      img: "assets/mockup-03-vermelho.png",
+      img: "/agasalho3d/assets/mockup-03-vermelho.png",
     },
     {
       num: "04",
       title: "Agasalho Azul Noite",
       desc: "Acabamento minimalista em preto e azul-marinho com aplicação de escudo e etiqueta lateral simulada em 3D.",
-      img: "assets/mockup-04-azul-noite.png",
+      img: "/agasalho3d/assets/mockup-04-azul-noite.png",
     },
     {
       num: "05",
       title: "Agasalho Floral",
       desc: "Estampa corrida com encaixe perfeito no zíper frontal, mostrando ao cliente cada detalhe antes de cortar o tecido.",
-      img: "assets/mockup-05-floral.png",
+      img: "/agasalho3d/assets/mockup-05-floral.png",
     },
     {
       num: "06",
       title: "Agasalho Verde Neon",
       desc: "Recorte superior em verde neon com contraste em preto fosco — mais uma variação gerada em minutos a partir do mesmo molde.",
-      img: "assets/mockup-06-verde-neon.png",
+      img: "/agasalho3d/assets/mockup-06-verde-neon.png",
     },
   ];
 
