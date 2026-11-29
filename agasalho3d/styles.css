@@ -1261,11 +1261,21 @@ button {
   border-color: var(--accent);
 }
 
-/* DELAY DO PREÇO E BOTÕES DE CTA */
+/* DELAY DO PREÇO, BOTÕES DE CTA E CONTEÚDO DA PÁGINA */
 .delayed-cta,
-.delayed-offer {
+.delayed-offer,
+.delayed-section {
   display: none;
   opacity: 0;
+}
+
+.delayed-section.is-unlocked {
+  display: block;
+  animation: fadeInUnlock 0.55s ease forwards;
+}
+
+.hero-actions.delayed-section.is-unlocked {
+  display: flex;
 }
 
 .delayed-cta.is-unlocked {

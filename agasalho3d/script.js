@@ -1,35 +1,55 @@
 (() => {
-  // TEMPO DE DELAY (em segundos) para liberar o preço e os botões de CTA na página de oferta pós-compra.
+  // TEMPO DE DELAY (em segundos) baseado no tempo real assistido no vídeo do Vimeo.
   // Minuto 4 do vídeo = 240 segundos.
   const DELAY_SEGUNDOS = 240;
 
   const delayedCtas = document.querySelectorAll(".delayed-cta");
   const delayedOffer = document.getElementById("delayedOffer");
+  const delayedSections = document.querySelectorAll(".delayed-section");
   const delayWaitingBanner = document.getElementById("delayWaitingBanner");
+  let offerUnlocked = false;
 
-  if (delayedCtas.length || delayedOffer) {
-    setTimeout(() => {
-      delayedCtas.forEach((btn) => btn.classList.add("is-unlocked"));
-      if (delayedOffer) delayedOffer.classList.add("is-unlocked");
-      if (delayWaitingBanner) delayWaitingBanner.classList.add("is-hidden");
-    }, DELAY_SEGUNDOS * 1000);
+  function unlockOfferAndContent() {
+    if (offerUnlocked) return;
+    offerUnlocked = true;
+    delayedSections.forEach((sec) => sec.classList.add("is-unlocked"));
+    delayedCtas.forEach((btn) => btn.classList.add("is-unlocked"));
+    if (delayedOffer) delayedOffer.classList.add("is-unlocked");
+    if (delayWaitingBanner) delayWaitingBanner.classList.add("is-hidden");
   }
 
-  // Controle de Autoplay + Ativar Som do Vimeo
+  // Controle de Autoplay + Ativar Som + Contagem pelo Play Real do Vimeo
   const vslIframe = document.getElementById("vslPlayer");
   const unmuteBtn = document.getElementById("unmuteBtn");
-  if (vslIframe && unmuteBtn && typeof Vimeo !== "undefined") {
+  if (vslIframe && typeof Vimeo !== "undefined") {
     const player = new Vimeo.Player(vslIframe);
-    unmuteBtn.addEventListener("click", () => {
-      player.setMuted(false).then(() => {
-        player.setVolume(1);
-        player.setCurrentTime(0);
-        player.play();
-      }).catch(() => {});
-      unmuteBtn.classList.add("is-hidden");
-    });
-  } else if (unmuteBtn) {
-    unmuteBtn.addEventListener("click", () => unmuteBtn.classList.add("is-hidden"));
+
+    if (unmuteBtn) {
+      unmuteBtn.addEventListener("click", () => {
+        player.setMuted(false).then(() => {
+          player.setVolume(1);
+          player.setCurrentTime(0);
+          player.play();
+        }).catch(() => {});
+        unmuteBtn.classList.add("is-hidden");
+      });
+    }
+
+    // Só libera a página e os CTAs quando o vídeo atingir 4 minutos (240s) de reprodução
+    if (delayedSections.length || delayedCtas.length || delayedOffer) {
+      player.on("timeupdate", (data) => {
+        if (data && data.seconds >= DELAY_SEGUNDOS) {
+          unlockOfferAndContent();
+        }
+      });
+    }
+  } else {
+    if (unmuteBtn) {
+      unmuteBtn.addEventListener("click", () => unmuteBtn.classList.add("is-hidden"));
+    }
+    if (delayedSections.length || delayedCtas.length || delayedOffer) {
+      setTimeout(unlockOfferAndContent, DELAY_SEGUNDOS * 1000);
+    }
   }
 
   // Ajuste automático de link entre Vercel (cleanUrls) e arquivo local (file://)
