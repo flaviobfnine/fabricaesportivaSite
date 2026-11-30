@@ -1194,7 +1194,7 @@ button {
 
 .lineup-img {
   flex: 0 0 auto;
-  height: 420px;
+  height: 630px;
   width: auto;
   object-fit: contain;
   filter: drop-shadow(0 20px 28px rgba(6, 11, 22, 0.78));
@@ -1482,6 +1482,6 @@ button {
   }
 
   .lineup-img {
-    height: 280px;
+    height: 420px;
   }
 }
