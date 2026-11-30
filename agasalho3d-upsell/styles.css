@@ -293,13 +293,14 @@ button {
   font-weight: 800;
   line-height: 1.09;
   letter-spacing: -0.03em;
-  margin-bottom: 16px;
+  margin-bottom: 22px;
 }
 
 .hero-subtitle {
   font-size: 1.02rem;
   color: var(--text-muted);
   max-width: 560px;
+  margin-bottom: 8px;
 }
 
 .hero-video-cue {
@@ -309,8 +310,8 @@ button {
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 38px;
+  gap: 14px;
+  margin-bottom: 42px;
 }
 
 /* PÍLULAS DE BENEFÍCIOS (PRINT 1) */
@@ -1359,9 +1360,17 @@ button {
     display: none;
   }
 
+  .site-header.hide-header-mobile {
+    display: none;
+  }
+
   .hero-section {
-    padding-top: calc(var(--header-h) + 22px);
-    padding-bottom: 42px;
+    padding-top: calc(var(--header-h) + 26px);
+    padding-bottom: 48px;
+  }
+
+  .hero-section.hero-section--no-mobile-header {
+    padding-top: 28px;
   }
 
   /* Ordem exata no mobile: Texto acima -> Vídeo -> Botões e Pílulas centralizadas */
@@ -1371,21 +1380,35 @@ button {
       "intro"
       "vsl"
       "actions";
-    gap: 20px;
+    gap: 28px;
+  }
+
+  .hero-intro {
+    text-align: center;
+  }
+
+  .hero-intro .eyebrow {
+    justify-content: center;
+    margin-bottom: 16px;
   }
 
   .hero-title {
-    font-size: 1.68rem;
+    font-size: 1.72rem;
+    margin-bottom: 20px;
   }
 
   .hero-subtitle {
-    font-size: 0.95rem;
+    font-size: 0.96rem;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 10px;
   }
 
   .hero-video-cue {
     display: block;
-    margin-top: 14px;
-    padding: 10px 14px;
+    margin-top: 20px;
+    margin-bottom: 4px;
+    padding: 11px 14px;
     border-radius: var(--radius-sm);
     background: rgba(56, 152, 255, 0.14);
     border: 1px solid var(--border-accent);
@@ -1401,7 +1424,9 @@ button {
   }
 
   .hero-actions {
-    margin-bottom: 32px;
+    margin-top: 6px;
+    margin-bottom: 40px;
+    gap: 14px;
   }
 
   .hero-actions .btn-pill {
