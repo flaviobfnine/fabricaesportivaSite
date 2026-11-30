@@ -87,12 +87,84 @@
     closingTrack.style.transform = `translate3d(${shiftPx}px, 0, 0)`;
   }
 
+  // 1b. Troca automática da imagem na seção Método (Sticky) conforme o scroll nos passos 01-04
+  const methodImg = document.getElementById("methodStageImg");
+  const methodTag = document.getElementById("methodStageTag");
+  const methodCaption = document.getElementById("methodStageCaption");
+  const methodItems = document.querySelectorAll("#methodSteps .method-item");
+
+  const methodStepsData = [
+    {
+      img: "/agasalho3d/assets/metodo-01-recortes.webp",
+      tag: "01 · JANELA 2D MOLDE",
+      caption: "01 · Preparação dos recortes do Agasalho",
+    },
+    {
+      img: "/agasalho3d/assets/metodo-02-costura.webp",
+      tag: "02 · COSTURA & ACABAMENTO",
+      caption: "02 · Costura digital, zíper e acabamento",
+    },
+    {
+      img: "/agasalho3d/assets/metodo-03-simulacao.webp",
+      tag: "03 · SIMULAÇÃO & ESTAMPAS",
+      caption: "03 · Simulação de tecido e troca rápida de estampas",
+    },
+    {
+      img: "/agasalho3d/assets/metodo-04-render.webp",
+      tag: "04 · RENDER COMERCIAL",
+      caption: "04 · Render comercial para fechar pedidos",
+    },
+  ];
+
+  let activeMethodStep = 0;
+
+  function setMethodStep(idx) {
+    if (idx === activeMethodStep || !methodImg) return;
+    activeMethodStep = idx;
+    const item = methodStepsData[idx];
+
+    methodImg.classList.add("is-switching");
+    setTimeout(() => {
+      methodImg.src = item.img;
+      methodImg.alt = item.caption;
+      methodImg.classList.remove("is-switching");
+    }, 130);
+
+    if (methodTag) methodTag.textContent = item.tag;
+    if (methodCaption) methodCaption.textContent = item.caption;
+    methodItems.forEach((el, i) => el.classList.toggle("is-active", i === idx));
+  }
+
+  function updateStickyMethod() {
+    if (!methodItems.length) return;
+    const targetY = window.innerWidth <= 960 ? window.innerHeight * 0.58 : window.innerHeight * 0.45;
+    let bestIdx = 0;
+    let bestDist = Infinity;
+
+    methodItems.forEach((el, i) => {
+      const rect = el.getBoundingClientRect();
+      const center = rect.top + rect.height / 2;
+      const dist = Math.abs(center - targetY);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIdx = i;
+      }
+    });
+
+    setMethodStep(bestIdx);
+  }
+
+  methodItems.forEach((el) => {
+    el.addEventListener("click", () => setMethodStep(Number(el.dataset.step)));
+  });
+
   window.addEventListener("scroll", () => {
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
     const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
     if (scrollProgress) scrollProgress.style.width = `${progress}%`;
     if (backToTop) backToTop.classList.toggle("visible", window.scrollY > 600);
     updateStickyTrack();
+    updateStickyMethod();
   });
 
   window.addEventListener("resize", updateStickyTrack);
@@ -125,37 +197,37 @@
       num: "01",
       title: "Agasalho Laranja Pro",
       desc: "Com a base 3D montada no CLO3D, você aplica novas artes e cores em minutos para fechar encomendas de R$ 200 a R$ 350 sem refazer o molde.",
-      img: "/agasalho3d/assets/mockup-01-laranja.png",
+      img: "/agasalho3d/assets/mockup-01-laranja.webp",
     },
     {
       num: "02",
       title: "Agasalho Dourado",
       desc: "Mesmo molde, nova identidade em minutos: grafismos geométricos e caimento realista pronto para enviar ao cliente.",
-      img: "/agasalho3d/assets/mockup-02-dourado.png",
+      img: "/agasalho3d/assets/mockup-02-dourado.webp",
     },
     {
       num: "03",
       title: "Agasalho Rubro",
       desc: "Degradê nas mangas e tronco com costuras alinhadas e iluminação de estúdio sem precisar fotografar peça piloto.",
-      img: "/agasalho3d/assets/mockup-03-vermelho.png",
+      img: "/agasalho3d/assets/mockup-03-vermelho.webp",
     },
     {
       num: "04",
       title: "Agasalho Azul Noite",
       desc: "Acabamento minimalista em preto e azul-marinho com aplicação de escudo e etiqueta lateral simulada em 3D.",
-      img: "/agasalho3d/assets/mockup-04-azul-noite.png",
+      img: "/agasalho3d/assets/mockup-04-azul-noite.webp",
     },
     {
       num: "05",
       title: "Agasalho Floral",
       desc: "Estampa corrida com encaixe perfeito no zíper frontal, mostrando ao cliente cada detalhe antes de cortar o tecido.",
-      img: "/agasalho3d/assets/mockup-05-floral.png",
+      img: "/agasalho3d/assets/mockup-05-floral.webp",
     },
     {
       num: "06",
       title: "Agasalho Verde Neon",
       desc: "Recorte superior em verde neon com contraste em preto fosco — mais uma variação gerada em minutos a partir do mesmo molde.",
-      img: "/agasalho3d/assets/mockup-06-verde-neon.png",
+      img: "/agasalho3d/assets/mockup-06-verde-neon.webp",
     },
   ];
 
