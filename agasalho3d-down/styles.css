@@ -1276,7 +1276,8 @@ button {
   animation: fadeInUnlock 0.55s ease forwards;
 }
 
-.hero-actions.delayed-section.is-unlocked {
+.hero-actions.delayed-section.is-unlocked,
+.hero-pills.delayed-section.is-unlocked {
   display: flex;
 }
 
