@@ -80,7 +80,7 @@
       const vh = window.innerHeight;
       if (rect.top < vh && rect.bottom > 0) {
         const ratio = Math.min(1, Math.max(0, (vh - rect.top) / (vh + rect.height)));
-        const shiftPx = -260 + ratio * 520;
+        const shiftPx = 260 - ratio * 520;
         closingTrack.style.transform = `translateX(${shiftPx}px)`;
       }
     }
