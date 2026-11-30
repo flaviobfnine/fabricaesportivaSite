@@ -62,29 +62,41 @@
     }
   });
 
-  // 1. Barra de progresso no header, botão Voltar ao Topo e deslocamento das imagens no scroll
+  // 1. Barra de progresso no header, botão Voltar ao Topo e Scroll Sticky dos agasalhos
   const scrollProgress = document.getElementById("scrollProgress");
   const backToTop = document.getElementById("backToTop");
-  const closingSection = document.getElementById("fechamento");
+  const closingShell = document.getElementById("closingStickyShell");
+  const closingViewport = document.getElementById("closingViewport");
   const closingTrack = document.getElementById("closingScrollTrack");
+
+  function updateStickyTrack() {
+    if (!closingShell || !closingViewport || !closingTrack) return;
+    const headerOffset = 68;
+    const scrollable = closingShell.offsetHeight - (window.innerHeight - headerOffset);
+    if (scrollable <= 0) return;
+
+    const scrolled = headerOffset - closingShell.getBoundingClientRect().top;
+    const ratio = Math.min(1, Math.max(0, scrolled / scrollable));
+
+    const viewW = closingViewport.clientWidth;
+    const trackW = closingTrack.scrollWidth;
+    const startX = viewW * 0.15;
+    const endX = Math.min(0, -(trackW - viewW * 0.85));
+    const shiftPx = startX + ratio * (endX - startX);
+
+    closingTrack.style.transform = `translate3d(${shiftPx}px, 0, 0)`;
+  }
 
   window.addEventListener("scroll", () => {
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
     const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
     if (scrollProgress) scrollProgress.style.width = `${progress}%`;
     if (backToTop) backToTop.classList.toggle("visible", window.scrollY > 600);
-
-    // Deslocamento horizontal da esquerda para a direita ao rolar a seção de fechamento
-    if (closingSection && closingTrack) {
-      const rect = closingSection.getBoundingClientRect();
-      const vh = window.innerHeight;
-      if (rect.top < vh && rect.bottom > 0) {
-        const ratio = Math.min(1, Math.max(0, (vh - rect.top) / (vh + rect.height)));
-        const shiftPx = 260 - ratio * 520;
-        closingTrack.style.transform = `translateX(${shiftPx}px)`;
-      }
-    }
+    updateStickyTrack();
   });
+
+  window.addEventListener("resize", updateStickyTrack);
+  updateStickyTrack();
 
   if (backToTop) {
     backToTop.addEventListener("click", () => {
