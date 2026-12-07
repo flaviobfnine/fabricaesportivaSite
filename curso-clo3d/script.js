@@ -1,0 +1,146 @@
+(() => {
+  // TEMPO DE DELAY (em segundos) para liberar o preço e os botões de CTA.
+  // Altere este número para o segundo exato do pitch no seu vídeo (ex: 60 = 1 minuto).
+  const DELAY_SEGUNDOS = 8;
+
+  const delayedCtas = document.querySelectorAll(".delayed-cta");
+  const delayedOffer = document.getElementById("delayedOffer");
+  const delayWaitingBanner = document.getElementById("delayWaitingBanner");
+
+  setTimeout(() => {
+    delayedCtas.forEach((btn) => btn.classList.add("is-unlocked"));
+    if (delayedOffer) delayedOffer.classList.add("is-unlocked");
+    if (delayWaitingBanner) delayWaitingBanner.classList.add("is-hidden");
+  }, DELAY_SEGUNDOS * 1000);
+
+  // 1. Barra de progresso no header e botão Voltar ao Topo
+  const scrollProgress = document.getElementById("scrollProgress");
+  const backToTop = document.getElementById("backToTop");
+
+  window.addEventListener("scroll", () => {
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+    if (scrollProgress) scrollProgress.style.width = `${progress}%`;
+    if (backToTop) backToTop.classList.toggle("visible", window.scrollY > 600);
+  });
+
+  if (backToTop) {
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  // 2. Reveal ao rolar a página
+  const revealEls = document.querySelectorAll(".reveal");
+  const revealObs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObs.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.1 }
+  );
+  revealEls.forEach((el) => revealObs.observe(el));
+
+  // 3. Galeria de Variações Infinitas em Minutos (6 estampas do mesmo molde)
+  const projects = [
+    {
+      num: "01",
+      title: "Agasalho Laranja Pro",
+      desc: "Com a base 3D montada no CLO3D, você aplica novas artes e cores em minutos para fechar encomendas de R$ 200 a R$ 350 sem refazer o molde.",
+      img: "assets/mockup-01-laranja.png",
+    },
+    {
+      num: "02",
+      title: "Agasalho Dourado",
+      desc: "Mesmo molde, nova identidade em minutos: grafismos geométricos e caimento realista pronto para enviar ao cliente.",
+      img: "assets/mockup-02-dourado.png",
+    },
+    {
+      num: "03",
+      title: "Agasalho Rubro",
+      desc: "Degradê nas mangas e tronco com costuras alinhadas e iluminação de estúdio sem precisar fotografar peça piloto.",
+      img: "assets/mockup-03-vermelho.png",
+    },
+    {
+      num: "04",
+      title: "Agasalho Azul Noite",
+      desc: "Acabamento minimalista em preto e azul-marinho com aplicação de escudo e etiqueta lateral simulada em 3D.",
+      img: "assets/mockup-04-azul-noite.png",
+    },
+    {
+      num: "05",
+      title: "Agasalho Floral",
+      desc: "Estampa corrida com encaixe perfeito no zíper frontal, mostrando ao cliente cada detalhe antes de cortar o tecido.",
+      img: "assets/mockup-05-floral.png",
+    },
+    {
+      num: "06",
+      title: "Agasalho Verde Neon",
+      desc: "Recorte superior em verde neon com contraste em preto fosco — mais uma variação gerada em minutos a partir do mesmo molde.",
+      img: "assets/mockup-06-verde-neon.png",
+    },
+  ];
+
+  let currentProject = 0;
+  const mainImg = document.getElementById("galleryMainImg");
+  const watermark = document.getElementById("galleryWatermark");
+  const counter = document.getElementById("galleryCounter");
+  const label = document.getElementById("galleryLabel");
+  const title = document.getElementById("galleryTitle");
+  const desc = document.getElementById("galleryDesc");
+  const segs = document.querySelectorAll("#gallerySegments .seg");
+  const thumbs = document.querySelectorAll(".thumb-card");
+  const prevBtn = document.getElementById("galleryPrev");
+  const nextBtn = document.getElementById("galleryNext");
+  const autoStatus = document.getElementById("galleryAutoStatus");
+
+  function renderProject(index) {
+    currentProject = (index + projects.length) % projects.length;
+    const item = projects[currentProject];
+
+    mainImg.classList.add("is-switching");
+    setTimeout(() => {
+      mainImg.src = item.img;
+      mainImg.alt = `${item.title} desenvolvido no CLO3D`;
+      mainImg.classList.remove("is-switching");
+    }, 160);
+
+    watermark.textContent = item.num;
+    counter.textContent = `${item.num} / 06 VARIAÇÕES EM MINUTOS`;
+    label.textContent = `VARIAÇÃO DO MESMO MOLDE / ${item.num}`;
+    title.textContent = item.title;
+    desc.textContent = item.desc;
+
+    segs.forEach((s, i) => s.classList.toggle("active", i === currentProject));
+    thumbs.forEach((t, i) => t.classList.toggle("active", i === currentProject));
+  }
+
+  let autoTimer = setInterval(() => renderProject(currentProject + 1), 5000);
+  function pauseAuto() {
+    clearInterval(autoTimer);
+    if (autoStatus) autoStatus.textContent = "NAVEGAÇÃO MANUAL";
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => {
+      pauseAuto();
+      renderProject(currentProject - 1);
+    });
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      pauseAuto();
+      renderProject(currentProject + 1);
+    });
+  }
+  thumbs.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      pauseAuto();
+      renderProject(Number(btn.dataset.index));
+    });
+  });
+})();
