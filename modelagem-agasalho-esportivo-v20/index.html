@@ -611,6 +611,88 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 
+
+<!-- Repasse de UTMs para Checkout Kiwify -->
+<script>
+(function() {
+  var TRACK_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'sck', 'src', 'fbclid'];
+  var STORAGE_KEY = 'fe_tracking_params';
+
+  function getSavedParams() {
+    try {
+      return JSON.parse(sessionStorage.getItem(STORAGE_KEY) || '{}');
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveParams(obj) {
+    try {
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+    } catch (e) {}
+  }
+
+  var urlParams = new URLSearchParams(window.location.search);
+  var activeParams = getSavedParams();
+  var hasNew = false;
+
+  TRACK_KEYS.forEach(function(key) {
+    var val = urlParams.get(key);
+    if (val) {
+      activeParams[key] = val;
+      hasNew = true;
+    }
+  });
+
+  if (hasNew) {
+    saveParams(activeParams);
+  }
+
+  var keysToForward = Object.keys(activeParams).filter(function(k) { return activeParams[k]; });
+  if (!keysToForward.length) return;
+
+  function decorateUrl(rawHref) {
+    try {
+      var u = new URL(rawHref);
+      keysToForward.forEach(function(k) {
+        if (!u.searchParams.has(k)) {
+          u.searchParams.set(k, activeParams[k]);
+        }
+      });
+      return u.toString();
+    } catch (e) {
+      return rawHref;
+    }
+  }
+
+  function updateKiwifyLinks() {
+    var links = document.querySelectorAll('a[href*="kiwify.com.br"]');
+    links.forEach(function(link) {
+      var href = link.getAttribute('href');
+      if (href) {
+        link.setAttribute('href', decorateUrl(href));
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateKiwifyLinks);
+  } else {
+    updateKiwifyLinks();
+  }
+
+  document.addEventListener('click', function(e) {
+    var link = e.target && e.target.closest ? e.target.closest('a[href*="kiwify.com.br"]') : null;
+    if (link) {
+      var href = link.getAttribute('href');
+      if (href) {
+        link.setAttribute('href', decorateUrl(href));
+      }
+    }
+  }, true);
+})();
+</script>
+
 </body>
 
 </html>
