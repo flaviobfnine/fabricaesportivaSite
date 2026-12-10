@@ -1,7 +1,7 @@
 (() => {
   // TEMPO DE DELAY (em segundos) baseado no tempo real assistido no vídeo do Vimeo.
-  // Minuto 4 do vídeo = 240 segundos.
-  const DELAY_SEGUNDOS = 240;
+  // Minuto 1 do vídeo = 60 segundos.
+  const DELAY_SEGUNDOS = 60;
 
   const delayedCtas = document.querySelectorAll(".delayed-cta");
   const delayedOffer = document.getElementById("delayedOffer");

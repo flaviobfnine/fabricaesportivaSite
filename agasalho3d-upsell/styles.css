@@ -152,6 +152,32 @@ button {
   letter-spacing: 0.08em;
 }
 
+/* DESTAQUE MAIOR NO TOPO DA PÁGINA PASSO 2 DE 3 */
+.site-header--upsell {
+  height: 84px;
+  background: linear-gradient(90deg, rgba(16, 36, 72, 0.96) 0%, rgba(12, 20, 36, 0.96) 100%);
+  border-bottom: 2px solid var(--accent);
+  box-shadow: 0 10px 32px rgba(56, 152, 255, 0.22);
+}
+
+.brand-text--upsell strong {
+  font-size: 1.06rem;
+  letter-spacing: 0.02em;
+}
+
+.brand-text--upsell small {
+  font-size: 0.72rem;
+  color: #e2e8f0;
+  margin-top: 2px;
+}
+
+.status-pill--upsell {
+  padding: 9px 16px;
+  background: rgba(56, 152, 255, 0.22);
+  font-weight: 700;
+  color: #ffffff;
+}
+
 .scroll-progress {
   position: absolute;
   left: 0;
@@ -1395,6 +1421,25 @@ button {
 
   .status-pill {
     display: none;
+  }
+
+  .site-header--upsell {
+    height: auto;
+    min-height: 76px;
+    padding: 10px 0;
+  }
+
+  .brand-text--upsell strong {
+    font-size: 0.88rem;
+    line-height: 1.25;
+  }
+
+  .brand-text--upsell small {
+    font-size: 0.64rem;
+  }
+
+  .site-header--upsell ~ main .hero-section {
+    padding-top: 106px;
   }
 
   .site-header.hide-header-mobile {
